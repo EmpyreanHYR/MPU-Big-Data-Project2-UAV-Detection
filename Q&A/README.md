@@ -9,6 +9,9 @@
 
 这是答辩和课堂提问用的双语问答库。内容按“选题—数据—模型—训练—结果—部署—局限”组织，每问都有中文回答和英文回答。英文不是逐字翻译，而是适合口头表达的版本。
 
+> 时间紧时只看打印版：**[答辩速查_16问.md](答辩速查_16问.md)**，PDF 为 [答辩速查_16问.pdf](答辩速查_16问.pdf)。16 个问题，3 页 A4。
+> Short on time? Use the printable **[16-question core set](答辩速查_16问.md)**, also available as [PDF](答辩速查_16问.pdf): 16 questions, 3 A4 pages.
+
 This is a bilingual Q&A bank for the final presentation and classroom questions. It follows the path from problem and data to model, training, results, deployment, and limitations. Every question has a Chinese answer and an English answer; the English is written for speaking, not as a literal translation.
 
 ## 使用方法 / How to Use
@@ -90,6 +93,7 @@ This is a bilingual Q&A bank for the final presentation and classroom questions.
 
 | 文件 / File | 内容 / Content | 建议用时 / Suggested time |
 |---|---|---|
+| [答辩速查_16问.md](答辩速查_16问.md) · [PDF](答辩速查_16问.pdf) | 16 个核心问答、3 页打印版 / printable 16-question core set, 3 pages | 答辩前 20 分钟 / 20 min before |
 | [01_topic_and_bigdata.md](01_topic_and_bigdata.md) | 选题动机、课程关联、创新点、伦理 / motivation, big-data framing, novelty, ethics | 8 分钟 / 8 min |
 | [02_data_quality.md](02_data_quality.md) | 数据来源、去重、冲突、划分、鸟框、外部集 / sources, dedup, conflicts, split, birds, external set | 12 分钟 / 12 min |
 | [03_model_design.md](03_model_design.md) | YOLO26n、PConv、P2、损失、端到端头 / YOLO26n, PConv, P2, loss, end-to-end head | 15 分钟 / 15 min |

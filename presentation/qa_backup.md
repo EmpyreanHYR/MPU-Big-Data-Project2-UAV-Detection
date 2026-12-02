@@ -32,3 +32,9 @@
 
 11. **Does PinP2 have the highest accuracy in every comparison?**  
     PConv + SD has a higher native AP50:95, at 32.93%. In the historical H10 cross-model setting, YOLO11n has higher AP and YOLOv8n a lower miss rate than PinP2. We selected PinP2 as a balance of accuracy, size and observed edge speed.
+
+
+12. **Why select PinP2 when PConv + SD has higher native AP?**
+    Our structural baseline is YOLO26n. PinP2 raises native AP50:95 from 27.952% to 31.274%, a gain of 3.322 percentage points at about 0.48% more parameters. PConv + SD is higher at 32.930%, a 1.656-point advantage. In the original H10 cross-model measurements, however, PinP2 reaches 24.351% AP and 22.72 FPS, versus 18.125% and 7.17 FPS for PConv + SD. The speed ratio is about 3.17. We selected it for that deployment trade-off; we do not claim the highest accuracy or speed across all models. The later 31.740% H10 result includes a separately selected NMS policy and must not replace native or original cross-model values.
+
+    **中文**：我们的基底是YOLO26n，组合模型在主指标AP50:95上提升3.322个百分点、参数约增加0.48%。PConv＋SD原生精度确实高1.656个百分点；但原H10对照中，我们为24.351%／22.72 FPS，对方为18.125%／7.17 FPS。选型依据是部署取舍，不能宣称所有指标最优，也不能用后续NMS的31.740%替换原生表数值。

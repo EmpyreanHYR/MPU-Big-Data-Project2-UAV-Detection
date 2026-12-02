@@ -26,13 +26,13 @@ Our starting point was YOLO26n, a compact baseline for comparing both accuracy a
 
 **中文提示**：先指浅层 PConv，再指 P2 支路。把设计动机和实际效果分开。
 
-## 04 · Comparison with Baseline Models · 65 s
+## 04 · Baseline Comparison: Accuracy and Edge Speed · 65 s
 
 **English**
 
-This table shows selected models from the report, all trained from scratch for 100 epochs on the full training split. They share the same validation images and use native best-checkpoint metrics. The training settings for different model families can still differ. AP fifty measures ranking and detection at an overlap threshold of one half. AP fifty to ninety-five averages across stricter overlap levels and is our main accuracy metric. In the last row, PinP2 reaches 31.27 percent AP fifty to ninety-five. The YOLO26n baseline reaches 27.95 percent, and the parameter count changes only slightly. The strongest native AP in this table belongs to PConv plus SD. We selected PinP2 by also considering conversion, device accuracy and measured throughput.
+Our main accuracy metric is AP fifty to ninety-five, averaged across overlap thresholds from point five to point nine five. PinP2 reaches 31.274 percent, compared with 27.952 for our YOLO26n baseline: a gain of 3.322 percentage points with only about half a percent more parameters. Its AP fifty to ninety-five also exceeds YOLO11n and YOLOv8n, although YOLOv8n has higher AP fifty. PConv plus SD has the highest native AP in this selected table, 1.656 points above ours. Why did we select PinP2? Switch to the H10 table: PinP2 runs at 22.72 frames per second, versus 7.17 for PConv plus SD, about 3.17 times as fast. It also has higher AP on that deployment path. It is still a trade-off: YOLO26n runs faster, and YOLO11n has higher H10 AP. These are the original cross-model measurements, separate from our later NMS study.
 
-**中文提示**：这是原生验证表。指出 PConv+SD 更高，最终选型还看部署。若想展示实际红外检测框，按左上角 Fig. 3 切换原图，再切回表 I。
+**中文提示**：先说明主指标 AP50:95；相对 YOLO26n 提升3.322个百分点、参数约增加0.48%。保留 PConv+SD 的原生精度领先，切换 H10 表解释22.72／7.17≈3.17倍速度。YOLO26n更快、YOLO11n的H10 AP更高。不要把后续NMS的31.740%填入原生表或此跨模型部署表。各模型族训练设置并非完全相同；不是多种子显著性结论。
 
 ## 05 · Ablation Study: PConv and P2 · 60 s
 

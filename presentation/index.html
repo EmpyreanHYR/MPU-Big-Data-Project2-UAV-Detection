@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PinP2-YOLO · COMP6132</title>
-  <link rel="stylesheet" href="styles.css?v=webui-20261203">
+  <link rel="stylesheet" href="styles.css?v=comparison-20261203">
   <script src="slides.js?v=pdf" defer></script>
 </head>
 <body>
@@ -63,20 +63,27 @@
     </section>
 
     <section class="slide" aria-labelledby="s4" hidden>
-      <h1 id="s4" tabindex="-1">Comparison with Baseline Models</h1>
+      <h1 id="s4" tabindex="-1">Baseline Comparison: Accuracy and Edge Speed</h1>
       <div class="split">
         <div class="visual comparison">
-          <div class="view-controls" role="group" aria-label="Comparison evidence"><button type="button" data-view="comparison-table" aria-controls="comparison-table" aria-pressed="true">Table I · Metrics</button><button type="button" data-view="comparison-figure" aria-controls="comparison-figure" aria-pressed="false">Fig. 3 · Detection examples</button></div>
-          <table class="results" id="comparison-table"><caption>Selected detectors · native validation</caption><thead><tr><th scope="col">Model</th><th scope="col">Params (M)</th><th scope="col">AP50</th><th scope="col">AP50:95</th></tr></thead><tbody>
+          <div class="view-controls" role="group" aria-label="Comparison evidence"><button type="button" data-view="comparison-table" aria-controls="comparison-table" aria-pressed="true">Table I · Native AP</button><button type="button" data-view="comparison-edge" aria-controls="comparison-edge" aria-pressed="false">H10 · AP &amp; FPS</button><button type="button" data-view="comparison-figure" aria-controls="comparison-figure" aria-pressed="false">Fig. 3 · Detection examples</button></div>
+          <table class="results" id="comparison-table"><caption>Selected detectors · native AP · scratch100</caption><thead><tr><th scope="col">Model</th><th scope="col">Params (M)</th><th scope="col">AP50</th><th scope="col">AP50:95</th></tr></thead><tbody>
           <tr><th scope="row">YOLO26n</th><td>2.504</td><td>65.76%</td><td>27.95%</td></tr>
           <tr><th scope="row">YOLO11n</th><td>2.590</td><td>68.14%</td><td>27.04%</td></tr>
           <tr><th scope="row">YOLOv8n</th><td>3.011</td><td>71.43%</td><td>26.63%</td></tr>
           <tr><th scope="row">PConv + SD (v8n-P2)</th><td>2.928</td><td>76.58%</td><td>32.93%</td></tr>
           <tr class="highlight"><th scope="row">PinP2-YOLO</th><td>2.516</td><td>69.61%</td><td>31.27%</td></tr>
           </tbody></table>
+          <table class="results" id="comparison-edge" hidden><caption>Same selected detectors · H10 cross-model measurements</caption><thead><tr><th scope="col">Model</th><th scope="col">AP50:95</th><th scope="col">FPS</th><th scope="col">HEF (MiB)</th></tr></thead><tbody>
+          <tr><th scope="row">YOLO26n</th><td>15.20%</td><td>30.06</td><td>4.92</td></tr>
+          <tr><th scope="row">YOLO11n</th><td>26.07%</td><td>18.54</td><td>4.91</td></tr>
+          <tr><th scope="row">YOLOv8n</th><td>24.81%</td><td>18.85</td><td>4.57</td></tr>
+          <tr><th scope="row">PConv + SD (v8n-P2)</th><td>18.13%</td><td>7.17</td><td>4.45</td></tr>
+          <tr class="highlight"><th scope="row">PinP2-YOLO</th><td>24.35%</td><td>22.72</td><td>4.02</td></tr>
+          </tbody></table>
           <figure id="comparison-figure" hidden><img class="figure report-wide" src="assets/qualitative_comparison.png" alt="Detection results for the same infrared validation images, showing the baseline and PinP2 on GPU and H10"><figcaption>Report Fig. 3 · Same-image comparison. GPU and H10 results are shown separately.</figcaption></figure>
         </div>
-        <div class="copy"><p class="lead">PinP2 improves on YOLO26n with a small increase in parameters.</p><ul><li>Same frozen validation set and native metric definitions. Runs use 100 epochs from scratch.</li><li>PConv + SD scores higher on native AP. Edge speed and conversion also informed our choice.</li></ul></div>
+        <div class="copy baseline-copy"><p class="lead"><strong>+3.322 pp</strong> native AP50:95 over YOLO26n.</p><ul><li>Only 0.48% more parameters; AP50:95 also exceeds YOLO11n and YOLOv8n.</li><li>PConv + SD leads native AP by 1.656 pp. PinP2 runs 3.17× faster on H10: 22.72 vs 7.17 FPS.</li><li>YOLO26n remains faster; YOLO11n has higher H10 AP. Our result is a measured trade-off.</li></ul><p class="muted comparison-scope">Same 500 validation images. Native: scratch100, family settings differ. H10: original cross-model pipeline, before the separate PinP2 NMS study; FPS excludes GUI and network.</p></div>
       </div>
     </section>
 

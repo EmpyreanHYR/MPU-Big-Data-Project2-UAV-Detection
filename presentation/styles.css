@@ -88,7 +88,8 @@ strong, .highlight, dd { color: var(--accent); }
 .nav { position: absolute; bottom: 24px; left: 52px; right: 52px; display: grid; align-items: center; grid-template-columns: 1fr 1fr 1fr; border-top: 1px solid var(--line); padding-top: 12px; }
 .nav > :first-child { justify-self: start; }
 .stage.is-bookend .nav { bottom: 18px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 5px; background: #fff; }
-.nav-right, .demo-actions { justify-self: end; display: flex; gap: 10px; align-items: center; }
+.nav-left, .nav-right, .demo-actions { justify-self: end; display: flex; gap: 10px; align-items: center; }
+.nav-left { justify-self: start; }
 .progress { justify-self: center; display: flex; align-items: center; gap: 12px; font-variant-numeric: tabular-nums; color: var(--muted); }
 progress { width: 120px; height: 6px; accent-color: var(--blue); }
 button, .button { display: inline-block; font: inherit; font-weight: 650; text-decoration: none; color: var(--ink); border: 1px solid var(--line); border-radius: 5px; background: var(--surface); padding: 9px 15px; cursor: pointer; white-space: nowrap; }

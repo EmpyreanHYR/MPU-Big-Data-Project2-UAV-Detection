@@ -4,6 +4,7 @@ Double-click **index.html** in Chrome or Edge. Keep this folder and its **assets
 
 - **Next**, **Previous**, **→**, **←**, **Page Down**, **Page Up**, or **Space** advance or return as appropriate. Keyboard focus on a button or link retains its normal Space/Enter behavior.
 - **F** toggles slideshow fullscreen. **Esc** exits fullscreen. On page 12, **Previous** returns to the conclusion.
+- **Web UI 在线检测 ↗** is available in the bottom navigation on every slide and on the demonstration slide. It opens the online detection workstation in a new tab through the Pages WebUI entry; internet and the cloud service are required. Close that tab to return to the current slide.
 - **Export PDF** opens the browser print dialog. Choose **Save as PDF** in Chrome or Edge. The export uses the 13 slides, one per page, and shows a still image on the video slide.
 - A small animated drone follows the mouse. Press **M** to toggle it. Native video controls use the regular pointer. The rotor animation follows the system's reduced-motion preference.
 - The deck contains 13 pages. Page 11 is the conclusion, page 12 is the video demonstration, and page 13 is the closing page. Use **Next** or **Previous** to move between them.

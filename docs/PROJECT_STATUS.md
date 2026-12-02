@@ -2,6 +2,10 @@
 
 更新：2026年11月24日。当前选用PinP2-YOLO（YOLO26n＋PConv＋P2，从零100轮），部署于树莓派5＋HAILO10H，默认NMS IoU0.4、conf0.25、max300。11月24日完成报告与汇报材料的一致性校对：统一精度位数、补齐表VIII的E0—E4定义、清理讲稿占位与固定过渡语，并重新编译10页PDF；实验结论未改变。
 
+## WebUI 在线入口（2026年12月2日）
+
+新增浏览器图片／视频检测工作台，支持云端 ONNX Runtime CPU 与已连接的 HAILO10H 后端、逐帧结果、JSON／图片导出及画面放大。[Pages WebUI 入口](https://yaoronghuang.top/MPU-Big-Data-Project2-UAV-Detection/webui/)跳转到现有云端服务；[原汇报](https://yaoronghuang.top/MPU-Big-Data-Project2-UAV-Detection/presentation/)继续保留。Pages 托管静态入口，Python 推理由独立服务执行；见[WebUI 部署说明](WEBUI.md)。
+
 ## 已完成工作
 
 2026年11月16日新增 [PyQt 检测演示工作台](GUI.md)，采用英文为主的中英双语界面。H10 联调结果：64张图片的框和分数与既有验收逐值一致，30帧无损视频及300帧JPEG视频完成检测与导出，12秒暂停后恢复正常；Pi 本机另完成30帧 Qt 窗口链路并与Mac无损结果一致。网络请求与H10处理耗时分别记录。[联调结果](results/GUI_H10_20261116.md)。

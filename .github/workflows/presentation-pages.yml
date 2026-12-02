@@ -1,10 +1,11 @@
-name: Deploy HTML presentation
+name: Deploy project website
 
 on:
   push:
     branches: [main]
     paths:
       - 'presentation/**'
+      - 'website/**'
       - '.github/workflows/presentation-pages.yml'
   workflow_dispatch:
 
@@ -28,15 +29,8 @@ jobs:
           cp presentation/{index.html,demo.html,styles.css,slides.js} _site/presentation/
           cp -R presentation/assets _site/presentation/
           test -s _site/presentation/assets/project-demo.mp4
-          cat > _site/index.html <<'HTML'
-          <!doctype html>
-          <html lang="en">
-          <meta charset="utf-8">
-          <meta http-equiv="refresh" content="0; url=./presentation/">
-          <title>PinP2-YOLO presentation</title>
-          <a href="./presentation/">Open the HTML presentation</a>
-          </html>
-          HTML
+          cp -R website/. _site/
+          test -s _site/webui/index.html
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4.0.0
         with:
           path: _site

@@ -174,6 +174,11 @@ def infer(image, confidence):
 
 @app.get('/', response_class=HTMLResponse)
 def index():
+    return (ROOT/'website/index.html').read_text()
+
+
+@app.get('/webui/', response_class=HTMLResponse)
+def workstation():
     return HTML
 
 

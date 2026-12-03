@@ -94,7 +94,10 @@ class WebBackends(unittest.TestCase):
             status = self.client.get('/api/backends').json()
             self.assertFalse(status['backends'][1]['available'])
             self.assertNotIn('token', str(status).lower())
-        html = self.client.get('/').text
+        home = self.client.get('/').text
+        self.assertIn('href="./webui/"', home)
+        self.assertIn('href="./presentation/"', home)
+        html = self.client.get('/webui/').text
         self.assertIn('<select id="backend">', html)
         self.assertIn('HAILO10H', html)
         self.assertNotIn('此服务器未连接', html)

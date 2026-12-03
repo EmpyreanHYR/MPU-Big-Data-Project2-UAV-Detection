@@ -1,8 +1,10 @@
 # WebUI 图片与视频检测
 
-[打开在线 WebUI](https://yaoronghuang.top/MPU-Big-Data-Project2-UAV-Detection/webui/) · [直接访问云端服务](http://159.75.68.253:8503/) · [原 HTML 汇报](https://yaoronghuang.top/MPU-Big-Data-Project2-UAV-Detection/presentation/)
+[打开在线 WebUI](https://yaoronghuang.top/MPU-Big-Data-Project2-UAV-Detection/webui/) · [直接访问云端服务](http://159.75.68.253:8503/webui/) · [原 HTML 汇报](https://yaoronghuang.top/MPU-Big-Data-Project2-UAV-Detection/presentation/)
 
 ## 在线访问
+
+云端端口首页现提供与 Pages 相同的项目导航：[云端首页](http://159.75.68.253:8503/)；`/webui/` 打开检测工作台，`/presentation/` 打开完整汇报。
 
 GitHub Pages 首页提供检测工作台和课程汇报两个入口。`/webui/` 整页跳转到现有云端服务；`/presentation/` 保留原来的幻灯片及 PyQt 演示视频。旧页面展示本地应用的录像，不会启动访问者电脑上的 PyQt 程序。
 
